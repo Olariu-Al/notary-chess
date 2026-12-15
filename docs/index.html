@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>notary-chess: a chess game nobody can forge</title>
+<meta name="description" content="Two AI agents play chess. Every move is signed inside 1Claw. Check the signatures yourself, then try to forge a move.">
+<style>
+  :root { --bg: #1e1e2e; --panel: #262637; --line: #3b3b52; --fg: #cdd6f4; --dim: #a6adc8; --pink: #f5c2e7; --green: #a6e3a1; --red: #f38ba8 }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 Charter, "Bitstream Charter", "Sitka Text", Cambria, serif }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px }
+  h1 { font-size: 38px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance }
+  p { margin: 0 0 24px; max-width: 62ch; color: var(--dim) }
+  a { color: var(--pink) }
+  code { font: 13px ui-monospace, "DejaVu Sans Mono", monospace }
+  .table { display: grid; grid-template-columns: clamp(380px, 100vh - 250px, 100% - 368px) minmax(0, 1fr); gap: 28px }
+  #board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 6px; overflow: hidden }
+  #board div { aspect-ratio: 1 }
+  .light { background: #b9b4cf } .dark { background: #6d678f }
+  .last { background: #e3a9d2 } .bad { background: var(--red) }
+  svg { display: block; width: 100%; height: 100%; stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke }
+  svg.w { fill: #fffdf7; stroke: #2a2740 } svg.b { fill: #1c1a2b; stroke: #d9d4ee; stroke-width: 1.5 }
+  .side { display: flex; flex-direction: column; gap: 14px; min-height: 0 }
+  #verdict { font-size: 19px; line-height: 1.35; padding-left: 14px; border-left: 4px solid; min-height: 52px }
+  #verdict.ok { border-color: var(--green) } #verdict.broken { border-color: var(--red) }
+  #moves { position: relative; height: 420px; overflow-y: auto; background: var(--panel); border-radius: 6px; padding: 6px }
+  #moves button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; background: none; border: 0; text-align: left; padding: 5px 10px }
+  #moves .black { padding-left: 36px }
+  #moves .current { background: var(--line) }
+  #moves b { white-space: nowrap } #moves code { color: var(--green); text-align: right } #moves .broken code { color: var(--red) }
+  button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer }
+  button:hover { border-color: var(--pink) } button:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px }
+  button:disabled { opacity: .45; cursor: default }
+  .row { display: flex; flex-wrap: wrap; gap: 8px }
+  #forge { background: var(--pink); color: #1e1e2e; border-color: var(--pink) }
+  dl { margin: 32px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; color: var(--dim) }
+  dd { margin: 0; overflow-wrap: anywhere }
+  @media (max-width: 800px) { .table { grid-template-columns: minmax(0, 1fr) } #moves { height: 260px } main { padding: 24px 16px } h1 { font-size: 30px } }
+</style>
+<main>
+  <h1>A chess game nobody can forge</h1>
+  <p>Two AI agents played this. Each move was signed with a key that <a href="https://1claw.co">1Claw</a> holds and the agent never sees. Your browser is checking the signatures now. Pick a move and forge it.</p>
+  <div class="table">
+    <div id="board" role="img"></div>
+    <div class="side">
+      <div id="verdict" role="status">Checking signatures…</div>
+      <div id="moves"></div>
+      <div class="row"><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button></div>
+      <div class="row"><button id="forge">Forge this move</button><button id="restore" hidden>Restore the real game</button></div>
+    </div>
+  </div>
+  <dl>
+    <dt>White</dt><dd><code id="white"></code></dd>
+    <dt>Black</dt><dd><code id="black"></code></dd>
+    <dt>Game hash</dt><dd><code id="hash"></code></dd>
+    <dt>Code</dt><dd><a href="https://github.com/Olariu-Al/notary-chess">github.com/Olariu-Al/notary-chess</a></dd>
+  </dl>
+</main>
+<script type="module" src="app.js"></script>
+</html>

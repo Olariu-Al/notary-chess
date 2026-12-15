@@ -1,0 +1,30 @@
+{
+  "name": "notary-chess",
+  "version": "0.1.0",
+  "description": "Two AI agents play chess. Every move is signed inside 1Claw and hash-chained, so nobody can forge or edit one",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env scripts/setup.ts",
+    "play": "node --env-file-if-exists=.env src/play.ts",
+    "verify": "node src/verify.ts",
+    "cheat": "node --env-file-if-exists=.env src/cheat.ts",
+    "site": "esbuild site/main.ts --bundle --minify --format=esm --outfile=docs/app.js",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.24",
+    "chess.js": "^1.4.0",
+    "viem": "^2.58.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
